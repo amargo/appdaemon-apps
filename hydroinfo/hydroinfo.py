@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from fake_useragent import UserAgent
 from itertools import islice
 
-BASE_URL_TEMPLATE = "https://www.vizugy.hu/?mapModule=OpGrafikon&AllomasVOA={allomas_voa}&mapData=Idosor"
+BASE_URL_TEMPLATE = "https://paks.vizugy.hu/?mapModule=OpGrafikon&AllomasVOA={allomas_voa}&mapData=Idosor"
 
 TRUE_STRINGS = {"true", "yes", "on", "1"}
 FALSE_STRINGS = {"false", "no", "off", "0"}
@@ -184,7 +184,23 @@ class HydrologyData(hass.Hass):
         self.log(f"HTML parsing completed in {parse_time:.2f} seconds", level="INFO")
         
         if not table:
-            self.log("The 'vizmercelista' table was not found.", level="ERROR")
+            refresh = next(
+                (
+                    meta.get("content")
+                    for meta in html_content.find_all("meta")
+                    if str(meta.get("http-equiv", "")).lower() == "refresh"
+                ),
+                None,
+            )
+            if refresh:
+                self.log(
+                    "The 'vizmercelista' table was not found, the page redirects "
+                    f"elsewhere ({refresh}). The site has probably moved, "
+                    "BASE_URL_TEMPLATE needs updating.",
+                    level="ERROR",
+                )
+            else:
+                self.log("The 'vizmercelista' table was not found.", level="ERROR")
             return None
             
         return table

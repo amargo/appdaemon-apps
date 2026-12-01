@@ -28,7 +28,7 @@ import unicodedata
 import requests
 from bs4 import BeautifulSoup
 
-STATION_LIST_URL = "https://www.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor"
+STATION_LIST_URL = "https://paks.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor"
 SELECT_NAME = "vizmercevalaszto"
 REQUEST_TIMEOUT = 30
 

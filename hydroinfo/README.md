@@ -77,7 +77,7 @@ juthatsz hozzá.
 rákeresni a névre. Pillanatkép, a lista újragenerálható a szkripttel.
 
 **A böngészőből:** nyisd meg az
-[Operatív grafikon](https://www.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor)
+[Operatív grafikon](https://paks.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor)
 oldalt, válaszd ki a vízmércét a legördülő listából, és a címsorban megjelenő
 `AllomasVOA=...` érték lesz a kód.
 
@@ -248,7 +248,7 @@ stations with their codes. No network access and no script needed, just search
 for the name. It is a snapshot and can be regenerated with the script.
 
 **From the browser:** open the
-[operational chart page](https://www.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor),
+[operational chart page](https://paks.vizugy.hu/?mapModule=OpGrafikon&mapData=Idosor),
 pick the gauge from the dropdown, and read the `AllomasVOA=...` value from the
 address bar.
 
